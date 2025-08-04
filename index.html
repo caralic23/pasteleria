@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastelería Dulce Sabor - Delicias Artesanales</title>
+    
+    <!-- Tailwind CSS vía CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Configuración de Tailwind con colores personalizados -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        'pastel-pink': '#FFE5E5',
+                        'pastel-cream': '#FFF8E1',
+                        'pastel-brown': '#D7CCC8',
+                        'accent-pink': '#FF69B4',
+                        'accent-brown': '#8D6E63',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Estilos personalizados -->
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1920&h=1080&fit=crop&crop=center');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #FF69B4, #FF8E53);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+        
+        .modal-backdrop {
+            backdrop-filter: blur(5px);
+        }
+        
+        .cart-item {
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-poppins">
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white shadow-lg z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2">
+                    <svg class="w-8 h-8 text-accent-pink" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 2a8 8 0 100 16 8 8 0 000-16zM8 12a2 2 0 114 0 2 2 0 01-4 0zm6-4a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <h1 class="text-xl font-bold text-accent-brown">Pastelería Dulce Sabor</h1>
+                </div>
+                
+                <!-- Navegación -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-accent-pink transition-colors">Inicio</a>
+                    <a href="#productos" class="text-gray-700 hover:text-accent-pink transition-colors">Productos</a>
+                    <a href="#sobre-nosotros" class="text-gray-700 hover:text-accent-pink transition-colors">Sobre Nosotros</a>
+                    <a href="#contacto" class="text-gray-700 hover:text-accent-pink transition-colors">Contacto</a>
+                </nav>
+                
+                <!-- Carrito -->
+                <div class="relative">
+                    <button id="cart-button" class="relative p-2 text-gray-700 hover:text-accent-pink transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                        </svg>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-accent-pink text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg min-h-screen flex items-center justify-center text-white">
+        <div class="text-center px-4">
+            <h2 class="text-5xl md:text-7xl font-bold mb-6">Bienvenidos a Pastelería Dulce Sabor</h2>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Delicias artesanales para cada ocasión</p>
+            <a href="#productos" class="btn-primary text-white px-8 py-3 rounded-full text-lg font-semibold inline-block">
+                Ver Productos
+            </a>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" class="py-20 bg-pastel-cream">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-accent-brown mb-12">Nuestros Productos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Producto 1 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop&crop=center" alt="Tarta de Chocolate" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-accent-brown mb-2">Tarta de Chocolate</h3>
+                        <p class="text-gray-600 mb-4">Deliciosa tarta de chocolate con relleno cremoso</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent-pink">$45.000</span>
+                            <button class="add-to-cart btn-primary text-white px-4 py-2 rounded-lg text-sm font-medium" 
+                                    data-name="Tarta de Chocolate" 
+                                    data-price="45000">
+                                Añadir al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=400&h=300&fit=crop&crop=center" alt="Cupcakes de Vainilla" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-accent-brown mb-2">Cupcakes de Vainilla</h3>
+                        <p class="text-gray-600 mb-4">Cupcakes esponjosos con frosting de vainilla</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent-pink">$8.000</span>
+                            <button class="add-to-cart btn-primary text-white px-4 py-2 rounded-lg text-sm font-medium" 
+                                    data-name="Cupcakes de Vainilla" 
+                                    data-price="8000">
+                                Añadir al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&h=300&fit=crop&crop=center" alt="Cheesecake de Frutos Rojos" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-accent-brown mb-2">Cheesecake de Frutos Rojos</h3>
+                        <p class="text-gray-600 mb-4">Suave cheesecake con salsa de frutos rojos</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent-pink">$35.000</span>
+                            <button class="add-to-cart btn-primary text-white px-4 py-2 rounded-lg text-sm font-medium" 
+                                    data-name="Cheesecake de Frutos Rojos" 
+                                    data-price="35000">
+                                Añadir al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&h=300&fit=crop&crop=center" alt="Galletas Decoradas" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-accent-brown mb-2">Galletas Decoradas</h3>
+                        <p class="text-gray-600 mb-4">Galletas artesanales con decoración personalizada</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent-pink">$12.000</span>
+                            <button class="add-to-cart btn-primary text-white px-4 py-2 rounded-lg text-sm font-medium" 
+                                    data-name="Galletas Decoradas" 
+                                    data-price="12000">
+                                Añadir al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 5 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&h=300&fit=crop&crop=center" alt="Tiramisú" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-accent-brown mb-2">Tiramisú</h3>
+                        <p class="text-gray-600 mb-4">Clásico tiramisú italiano con café y mascarpone</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent-pink">$28.000</span>
+                            <button class="add-to-cart btn-primary text-white px-4 py-2 rounded-lg text-sm font-medium" 
+                                    data-name="Tiramisú" 
+                                    data-price="28000">
+                                Añadir al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 6 -->
+                <div class="product-card bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&h=300&fit=crop&crop=center" alt="Pastel de 3 Leches" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-accent-brown mb-2">Pastel de 3 Leches</h3>
+                        <p class="text-gray-600 mb-4">Húmedo pastel bañado en tres tipos de leche</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-accent-pink">$32.000</span>
+                            <button class="add-to-cart btn-primary text-white px-4 py-2 rounded-lg text-sm font-medium" 
+                                    data-name="Pastel de 3 Leches" 
+                                    data-price="32000">
+                                Añadir al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section id="sobre-nosotros" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-accent-brown mb-6">Sobre Nosotros</h2>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        En Pastelería Dulce Sabor, llevamos más de 15 años creando momentos dulces y memorables para nuestros clientes. Nuestra pasión por la repostería artesanal nos impulsa a utilizar solo los ingredientes más frescos y de la más alta calidad.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Cada producto que sale de nuestro horno es elaborado con amor y dedicación, siguiendo recetas tradicionales que han pasado de generación en generación. Nuestro equipo de pasteleros expertos combina técnicas clásicas con innovaciones modernas para crear sabores únicos que deleitan todos los sentidos.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        Desde celebraciones íntimas hasta eventos corporativos, nos enorgullece ser parte de tus momentos especiales. Nuestro compromiso es ofrecer no solo productos deliciosos, sino también una experiencia de servicio excepcional que hace que cada visita sea memorable.
+                    </p>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&h=400&fit=crop&crop=center" alt="Nuestra Pastelería" class="w-full h-64 object-cover rounded-lg shadow-lg">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-lg"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-20 bg-pastel-pink">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center text-accent-brown mb-12">Contáctanos</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Formulario -->
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h3 class="text-2xl font-semibold text-accent-brown mb-6">Envíanos un mensaje</h3>
+                    <form class="space-y-4">
+                        <div>
+                            <label for="nombre" class="block text-gray-700 font-medium mb-2">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-pink focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-gray-700 font-medium mb-2">Correo Electrónico</label>
+                            <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-pink focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label for="mensaje" class="block text-gray-700 font-medium mb-2">Mensaje</label>
+                            <textarea id="mensaje" name="mensaje" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent-pink focus:border-transparent" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-semibold w-full">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Información de contacto -->
+                <div class="space-y-8">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-accent-brown mb-6">Información de Contacto</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-6 h-6 text-accent-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                                <span class="text-gray-700">+57 300 123 4567</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-6 h-6 text-accent-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                                <span class="text-gray-700">info@dulcesabor.com</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-6 h-6 text-accent-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                                <span class="text-gray-700">Calle 123 #45-67, Bogotá, Colombia</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Horarios -->
+                    <div>
+                        <h4 class="text-xl font-semibold text-accent-brown mb-4">Horarios de Atención</h4>
+                        <div class="space-y-2 text-gray-700">
+                            <p><strong>Lunes a Viernes:</strong> 8:00 AM - 8:00 PM</p>
+                            <p><strong>Sábados:</strong> 9:00 AM - 6:00 PM</p>
+                            <p><strong>Domingos:</strong> 10:00 AM - 4:00 PM</p>
+                        </div>
+                    </div>
+
+                    <!-- Mapa placeholder -->
+                    <div class="bg-gray-200 rounded-lg h-64 flex items-center justify-center">
+                        <div class="text-center text-gray-500">
+                            <svg class="w-12 h-12 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <p>Mapa de ubicación</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-accent-brown text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Logo y descripción -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <svg class="w-8 h-8 text-pastel-pink" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a8 8 0 100 16 8 8 0 000-16zM8 12a2 2 0 114 0 2 2 0 01-4 0zm6-4a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <h3 class="text-xl font-bold">Pastelería Dulce Sabor</h3>
+                    </div>
+                    <p class="text-gray-300 mb-4">Creando momentos dulces y memorables desde 2008. Nuestras delicias artesanales están hechas con amor y los mejores ingredientes.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-pastel-pink hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-pastel-pink hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-pastel-pink hover:text-white transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Enlaces rápidos -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="text-gray-300 hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#productos" class="text-gray-300 hover:text-white transition-colors">Productos</a></li>
+                        <li><a href="#sobre-nosotros" class="text-gray-300 hover:text-white transition-colors">Sobre Nosotros</a></li>
+                        <li><a href="#contacto" class="text-gray-300 hover:text-white transition-colors">Contacto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Horarios -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Horarios</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Lun - Vie: 8:00 - 20:00</li>
+                        <li>Sábados: 9:00 - 18:00</li>
+                        <li>Domingos: 10:00 - 16:00</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-600 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 Pastelería Dulce Sabor. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal del Carrito -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg shadow-xl max-w-md w-full max-h-[80vh] overflow-hidden">
+                <!-- Header del modal -->
+                <div class="bg-accent-pink text-white p-4 flex items-center justify-between">
+                    <h3 class="text-xl font-semibold">Tu Carrito</h3>
+                    <button id="close-cart" class="text-white hover:text-gray-200 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Contenido del carrito -->
+                <div class="p-4">
+                    <div id="cart-items" class="space-y-4 max-h-64 overflow-y-auto">
+                        <!-- Los items del carrito se insertarán aquí dinámicamente -->
+                    </div>
+
+                    <!-- Total -->
+                    <div class="border-t pt-4 mt-4">
+                        <div class="flex justify-between items-center text-lg font-semibold">
+                            <span>Total:</span>
+                            <span id="cart-total" class="text-accent-pink">$0</span>
+                        </div>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="flex space-x-3 mt-6">
+                        <button id="close-cart-btn" class="flex-1 bg-gray-300 text-gray-700 px-4 py-2 rounded-lg font-medium hover:bg-gray-400 transition-colors">
+                            Cerrar
+                        </button>
+                        <button id="checkout-btn" class="flex-1 btn-primary text-white px-4 py-2 rounded-lg font-medium">
+                            Finalizar Compra
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html> 
